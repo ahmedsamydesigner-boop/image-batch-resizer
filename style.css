@@ -79,7 +79,7 @@ main { padding: 26px 0 10px; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 14px;
-  align-items: end;
+  align-items: start;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -116,7 +116,7 @@ output {
   text-align: right;
 }
 
-.actions { display: flex; gap: 8px; }
+.actions { display: flex; gap: 8px; align-self: end; }
 
 button {
   font: inherit;
