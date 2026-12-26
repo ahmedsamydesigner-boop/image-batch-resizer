@@ -35,6 +35,8 @@ Six real images (2400×1600, 3000×2000, 1200×1200, 1600×900 PNG, 4000×3000, 
 - every output kept the right dimensions (e.g. 4000×3000 → 1200×900, 900×1200 left at 900×1200 because it is narrower than the limit);
 - the downloaded ZIP passed `unzip -t` and every file inside opened with the expected size and format.
 
+That is 5 automated checks in the browser run, plus the ZIP verified outside it.
+
 One honest note: a PNG set to "keep original" stays lossless, so it can get *bigger* after resizing (the UI marks that row in red). Choose JPEG for photos.
 
 ## Publishing checklist
