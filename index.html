@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batch Image Resizer — resize & compress up to 50 images in your browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topRow">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#1f6feb"/>
+          <path d="M9 22l4.5-6 3.5 4 3-3.5L25 22z" fill="#fff"/>
+          <circle cx="12" cy="11.5" r="2.2" fill="#fff"/>
+        </svg>
+        <div>
+          <h1 data-i18n="title">Batch Image Resizer</h1>
+          <p class="tag" data-i18n="tagline">Resize and compress up to 50 images. Nothing leaves your browser.</p>
+        </div>
+      </div>
+      <button id="langBtn" class="ghost pill" type="button">ع</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="drop" class="drop" tabindex="0">
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <div class="dropInner">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 16V4m0 0L8 8m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"/>
+        </svg>
+        <p class="dropTitle" data-i18n="dropTitle">Drop images here</p>
+        <p class="dropHint" data-i18n="dropHint">or click to choose · JPG, PNG, WebP · up to 50 files</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="opt">
+        <label for="maxWidth" data-i18n="maxWidth">Max width</label>
+        <select id="maxWidth">
+          <option value="600">600 px</option>
+          <option value="800">800 px</option>
+          <option value="1200" selected>1200 px</option>
+          <option value="1600">1600 px</option>
+          <option value="2000">2000 px</option>
+          <option value="3000">3000 px</option>
+        </select>
+      </div>
+      <div class="opt">
+        <label for="quality" data-i18n="quality">Quality</label>
+        <div class="rangeRow">
+          <input id="quality" type="range" min="40" max="95" step="5" value="80">
+          <output id="qualityOut">80%</output>
+        </div>
+      </div>
+      <div class="opt">
+        <label for="format" data-i18n="format">Output format</label>
+        <select id="format">
+          <option value="keep" data-i18n="fmtKeep" selected>Keep original</option>
+          <option value="jpeg" data-i18n="fmtJpeg">JPEG (smallest)</option>
+          <option value="webp" data-i18n="fmtWebp">WebP</option>
+        </select>
+        <p class="hint" data-i18n="fmtHint">PNG stays lossless and can get bigger — pick JPEG for photos.</p>
+      </div>
+      <div class="opt actions">
+        <button id="runBtn" class="primary" type="button" disabled data-i18n="resize">Resize all</button>
+        <button id="clearBtn" class="ghost" type="button" disabled data-i18n="clear">Clear</button>
+      </div>
+    </section>
+
+    <section id="progressWrap" class="progressWrap" hidden>
+      <div class="bar"><span id="bar"></span></div>
+      <p id="progressText" class="progressText"></p>
+    </section>
+
+    <section id="summary" class="summary" hidden>
+      <div class="stat"><span id="statCount">0</span><small data-i18n="images">images</small></div>
+      <div class="stat"><span id="statBefore">0</span><small data-i18n="before">before</small></div>
+      <div class="stat"><span id="statAfter">0</span><small data-i18n="after">after</small></div>
+      <div class="stat accent"><span id="statSaved">0%</span><small data-i18n="saved">saved</small></div>
+      <button id="zipBtn" class="primary" type="button" data-i18n="download">Download ZIP</button>
+    </section>
+
+    <ul id="list" class="list"></ul>
+
+    <p class="privacy" data-i18n="privacy">
+      Everything runs in this tab. Your images are never uploaded, and there is no account, no server and no tracking.
+    </p>
+  </main>
+
+  <footer class="foot wrap">
+    <span data-i18n="foot">Built for marketers who need product photos ready in a minute.</span>
+  </footer>
+
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
